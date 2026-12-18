@@ -8,8 +8,8 @@ services:
     environment:
       PYTHONUNBUFFERED: 1
       API_URL: http://qmk_api:5001/
-      #QMK_GIT_URL: https://github.com/qmk/qmk_firmware.git
-      #QMK_GIT_BRANCH: master
+      QMK_GIT_URL: https://github.com/dainius-bekeris/qmk_firmware.git
+      QMK_GIT_BRANCH: dactyl-manuform-5x6-2-4
       FLASK_GRAPHITE_HOST: qmk_metrics_aggregator
       REDIS_HOST: redis
       RELOAD: 1
@@ -43,18 +43,18 @@ services:
       - ./qmk_api_tasks:/qmk_api_tasks
       - ./qmk_compiler:/qmk_compiler
 
-  qmk_bot:
-    build: ./qmk_bot
-    environment:
-      #DISCORD_WEBHOOK_URL: <Your private webhook URL>
-      PYTHONUNBUFFERED: 1
-      API_URL: http://qmk_api:5001/
-      REDIS_HOST: redis
-      RELOAD: 1
-      S3_HOST: http://minio:9000
-    volumes:
-    - ./qmk_bot:/qmk_bot
-    - ./qmk_compiler:/qmk_compiler
+  # qmk_bot:
+  #   build: ./qmk_bot
+  #   environment:
+  #     #DISCORD_WEBHOOK_URL: <Your private webhook URL>
+  #     PYTHONUNBUFFERED: 1
+  #     API_URL: http://qmk_api:5001/
+  #     REDIS_HOST: redis
+  #     RELOAD: 1
+  #     S3_HOST: http://minio:9000
+  #   volumes:
+  #   - ./qmk_bot:/qmk_bot
+  #   - ./qmk_compiler:/qmk_compiler
 
   qmk_compiler:
     build: ./qmk_compiler
@@ -65,8 +65,8 @@ services:
       PYTHONUNBUFFERED: 1
       API_URL: http://qmk_api:5001/
       LOG_LEVEL: DEBUG
-      #QMK_GIT_URL: https://github.com/qmk/qmk_firmware.git
-      #QMK_GIT_BRANCH: master
+      QMK_GIT_URL: https://github.com/dainius-bekeris/qmk_firmware.git
+      QMK_GIT_BRANCH: dactyl-manuform-5x6-2-4
       REDIS_HOST: redis
       RELOAD: 1
       S3_HOST: http://minio:9000
@@ -120,6 +120,17 @@ services:
     ports:
       - "5003:80"
     restart: always
+
+  keyboard-files:
+    image: halverneus/static-file-server:latest
+    ports:
+      - "3000:8080"
+    environment:
+      - FOLDER=/home
+      - DEBUG=true
+      - CORS=true
+    volumes:
+      - ./kbd:/home
 
 volumes:
     minio_data:
